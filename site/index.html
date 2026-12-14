@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NORSTEC Summit 2027</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Space+Mono&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');setTimeout(()=>window.introStarted||document.documentElement.classList.remove('intro'),2500)} // åpningen, se apning.js</script>
+<style>
+:root{--paper:#f4eedd;--void:#0e0a1a}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--void);color:var(--paper);font:300 16px/1.5 Jost,Futura,sans-serif;letter-spacing:.01em}
+.track{position:relative;height:270svh}#find-us{position:absolute;bottom:0;height:100svh;width:1px;pointer-events:none}
+.hero{position:sticky;top:0;height:100svh;min-height:480px;overflow:hidden;background:
+  radial-gradient(ellipse 62% 75% at 50% 18%,#4153b3 0,#3b4ba3 34%,transparent 100%),linear-gradient(90deg,#26337a,#333f91 26%,#36459a 55%,#2f3b88 80%,#25307a),#2b377f}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 45%,#1c2560a6)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);animation:d 26s ease-in-out infinite alternate}
+.blob:nth-child(1){left:8%;top:-16%;width:24vw;height:24vw;background:#3f8f95;opacity:.55}
+.blob:nth-child(2){left:22%;top:-8%;width:20vw;height:22vw;background:#8f9a7c;opacity:.42;animation-duration:34s}
+.blob:nth-child(3){left:12%;top:20%;width:20vw;height:15vw;background:#a8608f;opacity:.3;animation-duration:30s}
+@keyframes d{to{transform:translate(5vw,3vh) scale(1.12)}}
+.night{position:absolute;inset:0;background:#0a0720;opacity:0;pointer-events:none}.intro .night{opacity:.95}.intro .in{visibility:hidden}.intro .music,.intro .pause{opacity:0}
+#arena{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;cursor:grab}#arena:active{cursor:grabbing}
+.in{opacity:calc(1 - var(--out,0)*4.5);transform:translateY(calc(var(--out,0)*-70px))}.map .in{visibility:hidden}
+/* kartet: adressen til venstre, navn på kartet, og lenken nederst */
+.find{position:absolute;inset:0;z-index:2;max-width:1160px;margin:auto;padding:6vh 40px 9vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none;visibility:hidden;opacity:calc((var(--out,0) - .76)*5);transform:translateY(calc((1 - var(--out,0))*60px))}.map .find{visibility:visible}.find a{pointer-events:auto}
+.find h2{font-size:clamp(42px,6vw,86px);font-weight:200;line-height:.98;letter-spacing:.01em}.find p{font-size:clamp(17px,1.35vw,20px);line-height:1.5;margin-top:18px;max-width:30ch}.find .btn{margin-top:28px}.find small{font-size:12px;opacity:.75;margin-top:22px}
+.find h3,dialog h3{font-size:19px;font-weight:400;line-height:1.3}.bus{margin-top:30px;padding-top:20px;border-top:1px solid #f4eedd2e;width:min(100%,350px)}.find .bus p{font-size:16px;margin-top:8px;max-width:none}.bus b{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-right:6px;border-radius:6px;background:#d8f24a;color:#1c2358;font-size:14px;font-weight:500}
+.link{pointer-events:auto;margin-top:12px;padding:6px 0;font:400 16px/1.4 Jost,Futura,sans-serif;color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#d8f24a}.link:hover{color:#d8f24a}
+dialog{margin:auto;width:min(560px,calc(100vw - 24px));max-height:min(88svh,820px);overflow:auto;scrollbar-width:thin;scrollbar-color:#f4eedd55 transparent;padding:26px 28px 24px;border:1px solid #f4eedd2e;border-radius:20px;background:#1c2358;color:#f4eedd;font-size:15px;box-shadow:0 30px 80px #0008}dialog::backdrop{background:#0a0720a6}
+dialog form{position:sticky;top:0;float:right;margin:-10px -12px 0 8px}dialog form button{width:40px;height:40px;border:0;border-radius:50%;background:#2a3379;color:inherit;font-size:22px;line-height:1;cursor:pointer}dialog p{margin-top:10px;line-height:1.5}dialog .key{margin-top:8px;display:flex;align-items:baseline;gap:10px}dialog .note{font-size:13px;opacity:.82;margin-top:16px}dialog a{color:inherit;text-underline-offset:3px}
+dialog table{width:100%;margin-top:16px;border-collapse:collapse}dialog th{font-weight:400;text-align:left;vertical-align:top;padding:5px 12px 5px 0}dialog th:first-child{width:58px}dialog thead th{font-size:13px;opacity:.75}dialog tbody tr{border-top:1px solid #f4eedd1f}dialog tbody th,dialog td span,dialog .key span{font-family:"Space Mono",monospace;font-size:15px}dialog td{padding:5px 0;line-height:1.75}dialog td span{display:inline-block;margin-right:7px}dialog i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.l2{color:#d8f24a;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.find small a{color:inherit;text-underline-offset:3px}
+.pin{position:absolute;left:0;top:0;z-index:2;opacity:0;font-size:14px;font-weight:400;line-height:1.2;white-space:nowrap;pointer-events:none;text-shadow:0 0 6px #232c74,0 0 12px #232c74}.pin.here{font-size:18px}
+.pin.here::after{content:"";position:absolute;left:var(--x,-100px);top:var(--y,-50px);width:88px;height:88px;border-radius:50%;border:1.5px solid #ffd79a;animation:puls 2.8s ease-out infinite}.pin.stop{font-size:12.5px}.pin.stop::after{content:"";position:absolute;right:-18px;top:2px;width:7px;height:7px;border-radius:50%;border:2.5px solid #d8f24a;background:#232c74}@keyframes puls{from{transform:scale(.25);opacity:1}to{transform:scale(1.5);opacity:0}}
+.go{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(10px,2.2vh,22px);z-index:3;height:40px;padding:0 14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400;letter-spacing:.03em;color:inherit;text-decoration:none;opacity:.8;transition:opacity .5s}.go:hover{opacity:1}.go.up,.map .go{visibility:hidden}.map .go.up{visibility:visible}.intro .go{opacity:0}
+.where a{color:inherit;text-decoration:underline;text-decoration-color:#f4eedd55;text-decoration-thickness:1px;text-underline-offset:6px}.where a:hover{text-decoration-color:currentColor}
+@media(min-width:701px){#arena{-webkit-mask-image:linear-gradient(90deg,#0007 38%,#000 66%);mask-image:linear-gradient(90deg,#0007 38%,#000 66%)}}
+.in{position:relative;z-index:2;height:100%;max-width:1160px;margin:auto;padding:6vh 40px 9vh;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.in a,.pause{pointer-events:auto}
+.where{font-size:20px;font-weight:200;line-height:28px;opacity:.86;display:flex;align-items:center;gap:10px}.where i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4}
+.t{display:flex;gap:26px;margin-top:16px}.t div{text-align:center}.t b{display:block;font:400 clamp(40px,11vw,5.2rem)/1 "Space Mono",monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.t small{display:block;margin-top:12px;font-size:14px;font-weight:200;line-height:20px;opacity:.8}.t>span{font:300 64px/1 "Space Mono",monospace;opacity:.3;margin-top:8px}
+h1{font-size:clamp(44px,12vw,8.4rem);font-weight:200;line-height:.92;letter-spacing:.01em;margin-top:38px;white-space:nowrap}h1 span{font-weight:300;opacity:.6}
+.b{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:14px;color:inherit;text-decoration:none;font-size:14.72px;font-weight:400;letter-spacing:.04em;line-height:22px;padding:14px 26px;border-radius:99px;border:1px solid #f4eedd2e;background:#f4eedd12;-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);box-shadow:inset 0 1px #ffffff38,inset 0 -1px #0000001f,0 6px 22px #00000047;transition:background .2s}
+.btn:hover{background:#f4eedd26}a:focus-visible,button:focus-visible{outline:2px solid #d8f24a;outline-offset:3px}
+/* små, dempede kontroller i hjørnene. Trykkflaten er større enn det som synes */
+.pause,.music{position:absolute;bottom:clamp(10px,2.2vh,22px);z-index:3;opacity:.62;transition:opacity .5s}.pause:focus-visible,.music:has(:focus-visible){opacity:1}@media(hover:hover){.pause:hover,.music:hover{opacity:1}}
+.pause{right:clamp(8px,1.6vw,22px);width:40px;height:40px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.pause svg{width:19px;height:19px;fill:currentColor}
+.music{left:clamp(8px,1.6vw,22px);display:flex;align-items:center;height:40px;max-width:calc(100vw - 72px)}
+.music button{font:400 13px/20px Jost,Futura,sans-serif;letter-spacing:.03em;color:inherit;background:none;border:0;border-radius:99px;height:100%;padding:0 12px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.music button i{display:grid}.music button svg{width:10px;height:10px;fill:currentColor}
+.song{display:flex;align-items:center;gap:12px;min-width:0;max-width:0;opacity:0;visibility:hidden;overflow:hidden;transition:max-width .7s cubic-bezier(.2,.8,.2,1),opacity .4s .15s,visibility 0s .7s}
+.song p{white-space:nowrap;font-size:13px;line-height:20px;font-weight:400}.song a{color:inherit;text-decoration:none}.song a:hover{text-decoration:underline;text-underline-offset:3px}.song small{font-size:12px;font-weight:300;margin-left:7px}
+#wave{display:block;width:104px;height:26px;min-width:0;flex:0 1 104px}
+.music.open button{width:34px;padding:0;justify-content:center;flex:none}.music.open button span{display:none}.music.open .song{max-width:380px;opacity:1;visibility:visible;transition:max-width .7s cubic-bezier(.2,.8,.2,1),opacity .4s .15s}
+.versions{position:absolute;top:clamp(10px,2vh,18px);left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:2px;padding:3px;border-radius:99px;border:1px solid #f4eedd24;background:#141a4a66;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.versions a{color:inherit;text-decoration:none;font-size:13.5px;font-weight:400;line-height:20px;letter-spacing:.02em;padding:6px 14px;border-radius:99px;white-space:nowrap}.versions a:hover{background:#f4eedd1a}.versions a[aria-current]{background:#f4eedd;color:#1c2358}
+@media(max-width:1000px){.hero:has(.music.open) .go{bottom:clamp(44px,7vh,60px)}}
+@media(max-width:700px){.find{padding:calc(4svh + 44px) 20px 0;justify-content:flex-start}.find h2{font-size:38px}.find p{margin-top:6px}.find .btn{margin-top:12px;padding:9px 20px;font-size:15px}.find small{position:absolute;left:20px;bottom:54px;margin:0;font-size:11.5px}.find .far{display:none}.bus{margin-top:12px;padding-top:0;border:0}.find .bus p{font-size:15px;margin-top:3px}.find h3{font-size:16.5px}.link{font-size:15px;margin-top:0}.pin{font-size:12.5px}.pin.here{font-size:15px}.pin.here::after{width:70px;height:70px}dialog{padding:20px 18px}.song{gap:10px}#wave{flex-basis:72px}.in{padding:calc(4svh + 44px) 20px 0;justify-content:flex-start}.where{font-size:18px}.t{gap:26px}.t>span{display:none}.t small{margin-top:8px}h1{margin-top:28px}.b{margin-top:28px}}
+@media(max-height:620px) and (min-width:701px){.t b{font-size:52px}.t>span{font-size:44px;margin-top:4px}h1{font-size:84px;margin-top:22px}.b{margin-top:24px;flex-direction:row}}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pin.here::after{animation:none;opacity:.5}.blob{animation:none}.music,.pause,.song{transition:none!important}}
+</style></head><body>
+<div class="track" id="top"><section class="hero">
+  <div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="night"></div>
+  <canvas id="arena" role="img" aria-label="Rotating 3D drawing of Sluppen Arena. Two searchlights on the roof sweep the sky. Inside are the stage hall with seating, and a lounge and entrance area with exhibition stands."></canvas>
+  <nav class="versions" aria-label="Versjoner" lang="no"><a href="./">Med innsiden</a><a href="?v=utsiden">Bare utsiden</a></nav>
+  <div class="in">
+    <p class="where">11 March 2027 <i></i> <a href="#find-us">Sluppen Arena</a></p>
+    <div class="t" role="timer"><div><b>00</b><small>Days</small></div><span>:</span><div><b>00</b><small>Hours</small></div><span>:</span><div><b>00</b><small>Minutes</small></div><span>:</span><div><b>00</b><small>Seconds</small></div></div>
+    <h1>SUMMIT <span>2027</span></h1>
+    <div class="b"><a class="btn" href="https://summit.norstec.no/#contact" target="_blank" rel="noopener">Contact us <span aria-hidden="true">→</span></a><a class="btn" href="https://norstec.no/summit2026" target="_blank" rel="noopener">See Summit 2026 <span aria-hidden="true">→</span></a></div>
+  </div>
+  <div class="find"><h2>Sluppen Arena</h2><p>Sluppenvegen 9, 7037 Trondheim</p><p class="far">About 4 km south of the city centre, just off the E6.</p>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sluppenvegen%209%2C%207037%20Trondheim" target="_blank" rel="noopener">Get directions <span aria-hidden="true">→</span></a>
+    <div class="bus"><h3>Bus from Studentersamfundet</h3>
+      <p><b>1</b><b>2</b> 7 min to Sluppen, then an 8 min walk</p><p>About every 5 min from 7 am to 8 pm</p>
+      <button class="link" id="times">Timetable for 11 March</button></div>
+    <small>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></small></div>
+  <a class="go" href="#find-us">Find us <span aria-hidden="true">↓</span></a><a class="go up" href="#top">Back to the building <span aria-hidden="true">↑</span></a>
+  <dialog id="timetable" aria-labelledby="tt"><form method="dialog"><button aria-label="Close">×</button></form>
+    <h3 id="tt">Studentersamfundet to Sluppen</h3><p>Thursday 11 March 2027. Both lines leave from stop 2 in Elgeseter gate. The ride takes about 7 min, and it is an 8 min walk from Sluppen to the arena.</p>
+    <p class="key"><span class="l1">00</span> Line 1 towards Kattem or Tillerterminalen</p><p class="key"><span class="l2">00</span> Line 2 towards Lund, Midteggen or Husebytunet</p>
+    <table><thead><tr><th scope="col">Hour</th><th scope="col">Minutes</th></tr></thead><tbody></tbody></table>
+    <p class="note">Planned times from <a href="https://entur.no/" target="_blank" rel="noopener">Entur</a>, collected 14 December 2026. Times can change, so check <a href="https://reise.atb.no/" target="_blank" rel="noopener">AtB</a> before you travel.</p></dialog>
+  <div class="music" id="music"><button id="play" data-src="lyd/in-time.m4a" aria-label="Play music"><i aria-hidden="true"></i><span>Play music</span></button>
+    <div class="song"><canvas id="wave" aria-hidden="true"></canvas><p><a href="https://stellardrone.bandcamp.com/track/in-time" target="_blank" rel="noopener">In Time</a><small>Stellardrone · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a></small></p></div></div>
+  <button class="pause" id="pause" aria-label="Pause rotation"></button>
+</section><div id="find-us"></div></div>
+<script>
+// velgeren øverst: markerer versjonen som vises. Selve valget leses i arena.js
+const utsiden=new URLSearchParams(location.search).get('v')=='utsiden';document.querySelectorAll('.versions a')[+utsiden].setAttribute('aria-current','page');
+if(utsiden)document.getElementById('arena').setAttribute('aria-label','Rotating 3D drawing of the outside of Sluppen Arena, with lit windows, a covered entrance and a sign on the wall.');
+const tb=[...document.querySelectorAll('.t b')],end=new Date(2027,2,11);
+(function tick(){const s=Math.max(0,Math.floor((end-Date.now())/1000));[s/86400,s/3600%24,s/60%60,s%60].forEach((v,i)=>{const s=tb[i].dataset.v=String(Math.floor(v)).padStart(2,'0');if(!document.documentElement.classList.contains('intro'))tb[i].textContent=s});setTimeout(tick,1000-Date.now()%1000)})();
+</script>
+<script type="module" src="musikk.js"></script>
+<script type="module" src="arena.js"></script>
+<script type="module" src="buss.js"></script>
+</body></html>

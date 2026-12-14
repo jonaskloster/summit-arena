@@ -1,0 +1,7 @@
+# Bare lokalt: eldre versjoner, modeller og interne notater
+arkiv/
+NOTATER.md
+
+.vercel/
+.DS_Store
+__pycache__/
