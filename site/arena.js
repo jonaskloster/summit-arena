@@ -1,12 +1,12 @@
 // Sluppen Arena som strektegning. Ren WebGL2, ingen avhengigheter.
 // Lerretet er gjennomsiktig og kan legges rett oppå en eksisterende bakgrunn.
-// To versjoner: med innsiden og lyskastere (bygg-plan.js), eller bare utsiden med tette vegger (bygg-ute.js, ?v=utsiden). Mål i meter: x og y som på plantegningen, h oppover.
+// To versjoner: med innsiden og lyskastere (bygg-plan.js), eller bare utsiden med tette vegger (bygg-ute.js). Mål i meter: x og y som på plantegningen, h oppover.
 import * as inside from './bygg-plan.js';
 import * as outside from './bygg-ute.js';
 import * as opening from './apning.js';
 import * as city from './kart.js';
 const PAPER = [.957, .933, .867], ACID = [.847, .949, .29], PINK = [1, .494, .659], GREEN = [.21, .85, .6], SKY = [.6, .72, 1];
-const { info: B, build } = new URLSearchParams(location.search).get('v') == 'utsiden' ? outside : inside;
+const { info: B, build } = document.documentElement.dataset.versjon == 'utsiden' ? outside : inside; // valget gjøres i index.html
 const H = B.H, [CX, CY] = B.center;
 const P = (x, y, h) => [x - CX, h, y - CY];
 

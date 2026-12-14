@@ -8,7 +8,9 @@ Forslag til forside for NORSTEC Summit 2027 med Sluppen Arena som snurrende stre
 python3 server.py
 ```
 
-Åpne http://localhost:4220. Velgeren øverst bytter mellom to versjoner: med innsiden og lyskastere, eller bare utsiden (`?v=utsiden`).
+Åpne http://localhost:4220. Siden har to versjoner: utsiden, og innsiden med lyskastere. Utsiden vises fram til 10. mars 2027, dagen før konferansen. Da tar innsiden over av seg selv. Datoen heter `INNSIDEN_FRA` og står nederst i `site/index.html`.
+
+`?v=utsiden` og `?v=innsiden` overstyrer datoen. Velgeren øverst («Før Summit» er utsiden, «Under Summit» er innsiden) er bare for utvikling. Den vises på localhost, og på nettsiden når adressen har `?v=`.
 
 ## Filer
 
