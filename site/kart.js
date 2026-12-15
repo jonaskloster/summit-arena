@@ -25,10 +25,21 @@ const MODELS = {
     const wall = [.2, .3, .7], roof = [.3, .46, .9];
     box(-60, 60, -32, 32, 0, 17, wall); for (let i = 0; i < 4; i++) vault(-60 + i * 30, -30 + i * 30, -32, 32, 17, 12, roof); win(-54, 54, -32.6, 2, 11, 9);
   } },
-  'Teknostallen': { label: [-1, 54, 22], make({ box, gable, win }) { // lang stall i tegl med saltak og port
-    const brick = [.6, .34, .32], roof = [.28, .22, .46];
-    box(-52, 52, -13, 13, 0, 18, brick); gable(-54, 54, -15, 15, 18, 35, roof, brick); box(-13, 13, -21, -12, 0, 21, brick); gable(-14, 14, -22, 0, 21, 38, roof, brick, true);
-    win(-6, 6, -21.6, 0, 14, 2); win(-46, -18, -13.6, 5, 12, 4); win(18, 46, -13.6, 5, 12, 4);
+  'Teknostallen': { label: [-1, 52, 26], make({ box, win, line, face }) { // gammel trikkehall i rødt, med et moderne kontorbygg oppå
+    const red = [.74, .2, .21], roof = [.52, .15, .19], metal = [.52, .5, .56], top = [.27, .28, .37], lit = [.94, .86, .68], bronze = [.38, .3, .3];
+    box(-50, 50, -14, 14, 0, 13, red, roof); win(-46, -21, -14.4, 3, 9, 3); win(21, 46, -14.4, 3, 9, 3);                         // trikkehallen
+    for (const e of [-50, -41.7, -33.3, -25, 25, 33.3, 41.7, 50]) line([e, -14.5, 0], [e, -14.5, 13], .5, .9);                     // pilastre
+    box(-44, 44, -5, 13, 13, 36, metal, top); face(lit, [-44, -5.2, 13.5], [44, -5.2, 13.5], [44, -5.2, 35.5], [-44, -5.2, 35.5]); // kontorbygget, trukket litt inn, med lys bak gitteret
+    for (let a = -70; a <= 70; a += 7) for (const s of [1, -1]) { // gitteret, forenklet til ruter: skrå linjer klippet til fasaden
+      const e = t => a + 22 * s * t, lo = Math.max(0, (s > 0 ? -44 - a : a - 44) / 22), hi = Math.min(1, (s > 0 ? 44 - a : a + 44) / 22);
+      if (hi > lo) line([e(lo), -5.6, 13.5 + 22 * lo], [e(hi), -5.6, 13.5 + 22 * hi], .6, .75, bronze);
+    }
+    for (let n = -4; n <= 12; n += 2.25) line([44.3, n, 13.5], [44.3, n, 35.5], .55, .8);                                           // lameller på siden
+    box(-18, 18, -24, -10, 0, 27, red, roof); box(-19.5, 19.5, -25, -9, 27, 29.5, roof);                                            // portalbygget
+    win(-12.5, -2.5, -24.4, 0, 11, 1); win(2.5, 12.5, -24.4, 0, 11, 1);                                                             // dørene
+    for (const h of [13, 15]) line([-18, -24.4, h], [18, -24.4, h], .6, .9);                                                        // navnebåndet
+    for (const e of [-15.5, 15.5]) box(e - 1, e + 1, -25.2, -24.2, 15.5, 20, [1, .86, .55]);                                        // lyktene
+    face([.9, .88, .92], [-2.8, -24.6, 17], [2.8, -24.6, 17], [2.8, -24.6, 21], [0, -24.6, 23], [-2.8, -24.6, 21]);                 // byvåpenet
   } },
   'Teknologihallen': { label: [1, 58, 26], make({ box, saw, win, drum, cone, fin }) { // verkstedhall med sagtak, og en liten rakett for romfartsgjengen
     const wall = [.15, .36, .42], roof = [.2, .52, .48], white = [.86, .85, .9], red = [.86, .28, .34];
@@ -52,7 +63,7 @@ export function create({ gl, prog, buf, vao, quad, big }) {
   // ---- små bygninger: flater i F, streker i icons ----
   for (const { name, at } of spots) {
     const P = ([e, n, h]) => [at[0] + (e * cos - n * sin) * big, h * big, at[2] - (e * sin + n * cos) * big];
-    const line = (a, b, al = .95, w = 1.15) => add(icons, P(a), P(b), PAPER, al, w);
+    const line = (a, b, al = .95, w = 1.15, c = PAPER) => add(icons, P(a), P(b), c, al, w);
     const face = (c, ...q) => { const p = q.map(P), u = [0, 1, 2].map(i => p[1][i] - p[0][i]), v = [0, 1, 2].map(i => p.at(-1)[i] - p[0][i]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], k = Math.hypot(...n) || 1; for (let i = 1; i + 1 < p.length; i++) for (const r of [p[0], p[i], p[i + 1]]) F.push(...r, n[0] / k, n[1] / k, n[2] / k, ...c); };
     const ring = (e0, e1, n0, n1, h) => [[e0, n0, h], [e1, n0, h], [e1, n1, h], [e0, n1, h]], edges = r => r.forEach((p, i) => line(p, r[(i + 1) % r.length]));
     const box = (e0, e1, n0, n1, h0, h1, c, top) => { const a = ring(e0, e1, n0, n1, h0), b = ring(e0, e1, n0, n1, h1); edges(a); edges(b); a.forEach((p, i) => { const j = (i + 1) % 4; line(p, b[i]); face(c, p, a[j], b[j], b[i]); }); face(top ?? c, ...b); };
@@ -68,7 +79,7 @@ export function create({ gl, prog, buf, vao, quad, big }) {
     const fin = (e, n, r0, r1, h0, h1, t, c) => { const p = (r, h) => [e + r * Math.cos(t), n + r * Math.sin(t), h], q = [p(r0, h0 + 5), p(r1, h0), p(r1, h0 + 6), p(r0, h1)]; face(c, ...q); edges(q); };
     const win = (e0, e1, n, h0, h1, parts, turn) => { // lysende vinduer på sørsiden. turn: [e, n, vinkel] for vinduer på en rund vegg
       const p = (e, h) => turn ? [turn[0] + e * Math.cos(turn[2]), turn[1] + e * Math.sin(turn[2]), h] : [e, n, h]; const w = (e1 - e0) / parts; for (let i = 0; i < parts; i++) { const g = parts > 1 ? w * .16 : 0; face(WINDOW, p(e0 + i * w + g, h0), p(e0 + (i + 1) * w - g, h0), p(e0 + (i + 1) * w - g, h1), p(e0 + i * w + g, h1)); } };
-    MODELS[name].make({ box, drum, cone, hip, gable, vault, saw, fin, win });
+    MODELS[name].make({ box, drum, cone, hip, gable, vault, saw, fin, win, line, face });
   }
 
   // vann: flater av vilkårlig form fylles ved hjelp av sjablongbufferet, så de trenger ikke deles i trekanter
