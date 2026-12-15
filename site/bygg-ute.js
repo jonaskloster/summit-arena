@@ -4,7 +4,7 @@
 import { info as plan, tools, outdoors, WING, BACK, CANOPY, H, LOW } from './bygg-plan.js';
 
 // source: lysbølgen i åpningen går ut fra skiltet på veggen
-export const info = { ...plan, solid: true, lights: [], decks: [], screen: null, spots: null, source: [[51, 14.3, 7.6]], zoom: 1.05,
+export const info = { ...plan, solid: true, lights: [], decks: [], flat: [[-4, 73, -2, 48], [24, 71, 40, 58]], screen: null, spots: null, source: [[51, 14.3, 7.6]], zoom: 1.05, center: [34, 26],
   sign: { at: [50.86, 21.9, 6.45], u: [0, 0, -15.2], h: 2.25, n: [1, 0, 0] } };
 
 export function build(kit) {

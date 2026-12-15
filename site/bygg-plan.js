@@ -9,9 +9,9 @@ export const BACK = [[28.7, 44.6], [50.7, 44.6], [50.9, 47.6], [40.7, 51.7], [28
 export const CANOPY = [[50.9, 20.2], [65.7, 20.2], [65.7, 9.5], [69.3, 9.5], [69.3, 27.1], [66.1, 27.1], [66.1, 22.5], [50.9, 22.5]];
 
 export const info = {
-  center: [34, 26], H, start: 2.36, zoom: 1.05,
-  flat: [[-4, 73, -2, 48], [24, 71, 40, 58]],
-  lights: [[32, 40.6], [19.2, 27.8]], decks: [[29.2, 34.8, 37.8, 43.4], [16.4, 22, 25, 30.6]], // på taket bak salen, så de ikke dekker storskjermen
+  center: [30.5, 26.5], H, start: 2.36, zoom: 1, // center: midt mellom bygget og lyskasterne, så alt holder seg i bildet når det snurrer
+  flat: [[-4, 73, -2, 48], [24, 71, 40, 58], [-13, 0, 27, 49]], // flatt rundt bygget og plattformen til lyskasterne
+  lights: [[-7.5, 33.25], [-7.5, 42.75]], decks: [[-10.1, -4.9, 30.6, 45.4]], stand: .5, // på bakken 7,5 m utenfor gavlveggen, til høyre for scenen sett fra salen, 9,5 m fra hverandre
   outline: [[0, 0], [12, 0], [50.7, 6], [69.3, 2.2], [69.3, 27.1], [66.1, 39.7], [50.9, 47.6], [40.7, 51.7], [28.7, 54.1], [0, 44.6]],
   screen: { at: [32.25, 42.5, 1.7], u: [-12, 0, 0], h: 5, n: [0, 0, -1] },
   sign: { at: [50.8, 20.6, 6.9], u: [0, 0, -12.6], h: 1.85, n: [1, 0, 0] },

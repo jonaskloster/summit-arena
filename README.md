@@ -33,7 +33,9 @@ python3 server.py
 
 «In Time» av Stellardrone, fra albumet Light Years. Lisens: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kilde: https://stellardrone.bandcamp.com/track/in-time
 
-Sangen spiller bare når noen trykker på play, og alltid fra starten. Den første delen er veldig stille, i rundt ti sekunder.
+Sangen spiller bare når noen trykker på play, og alltid fra starten. Den første delen er veldig stille, i rundt ti sekunder. Stopper man musikken, blir spilleren liten igjen. På mobil ligger bølgen og navnet på en egen linje over knappen.
+
+Noen sekunder etter at musikken starter, glir en liten lenke til spillelisten [NORSTEC Summit på Spotify](https://open.spotify.com/playlist/5PlJhY1IhXIMN3ZDlTImmo) inn i spilleren og lyser kort opp, med tre grønne søyler som følger musikken. Trykker man på den, toner musikken her ut. Tiden står i `MORE` i `site/musikk.js`.
 
 Lisensen krever at artist, låt og lisens vises, så linjen i spilleren må bli stående. Filen er konvertert fra mp3 til AAC, 160 kbit/s. Ellers er sangen uendret.
 

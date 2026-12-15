@@ -60,20 +60,22 @@ const { seats, stands } = build({ P, line, quad, loop, rect, box, ribbon, truss,
   }
 }
 
-// to lyskastere på taket
+// to lyskastere på en plattform. B.stand er høyden de står i
 const RAD = 1.5, WARM = [1, .88, .62];
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 function ring(c, u, v, r, n, ...o) { const p = []; for (let i = 0; i < n; i++) { const g = i / n * 2 * Math.PI; p.push(add(add(c, u, Math.cos(g) * r), v, Math.sin(g) * r)); } if (o.length) loop(p, ...o); return p; }
 const UP = [0, 1, 0], EX = [1, 0, 0], EZ = [0, 0, 1];
-for (const [i, [x, y]] of B.lights.entries()) { // plattform og fast sokkel
-  const s = B.decks[i], deck = rect(...s, H + .02);
-  loop(deck, PAPER, .85, 1.1); quad(...deck, SKY, .2); for (let j = s[0] + 1.95; j < s[1] - .45; j += 1.9) line(P(j, s[2], H), P(j, s[3], H), PAPER, .22, .8);
-  const c = P(x, y, H), a = ring(c, EX, EZ, 2, 24, PAPER, .9, 1.1), b = ring(add(c, UP, .45), EX, EZ, 2, 24, PAPER, .9, 1.1);
+for (const s of B.decks) {
+  const z = B.stand, deck = rect(...s, z), foot = rect(...s, 0); loop(deck, PAPER, .85, 1.2); loop(foot, PAPER, .5, .9); deck.forEach((p, i) => { line(p, foot[i], PAPER, .7, .9); quad(p, deck[(i + 1) % 4], foot[(i + 1) % 4], foot[i], SKY, .2); }); quad(...deck, SKY, .22);
+  for (let j = s[2] + 1.8; j < s[3] - .5; j += 1.8) line(P(s[0], j, z), P(s[1], j, z), PAPER, .22, .8);
+}
+for (const [x, y] of B.lights) { // fast sokkel
+  const c = P(x, y, B.stand), a = ring(c, EX, EZ, 2, 24, PAPER, .9, 1.1), b = ring(add(c, UP, .45), EX, EZ, 2, 24, PAPER, .9, 1.1);
   for (let i = 0; i < 24; i += 3) line(a[i], b[i], PAPER, .7, .9); quad(b[0], b[6], b[12], b[18], SKY, .25);
 }
 // hvor lyskasteren peker. De feier som skybeams: hver stråle tegner en kjegle på himmelen, med litt ulik fart.
 // Kjeglene heller mot hverandre, så strålene krysser det meste av tiden.
-const SWEEP = { lean: .27, along: .45, side: .4, period: [13, 16.5] }; // vinkler i radianer, tid i sekunder per runde
+const SWEEP = { lean: .17, along: .36, side: .36, period: [13, 16.5] }; // vinkler i radianer, tid i sekunder per runde
 function aim(i, time) {
   const [x, y] = B.lights[i], [tx, ty] = B.lights[1 - i], to = Math.atan2(ty - y, tx - x);
   const g = time * 2 * Math.PI / SWEEP.period[i], a = Math.tan(SWEEP.lean + SWEEP.along * Math.cos(g)), b = Math.tan(SWEEP.side) * Math.sin(g) * (i ? -1 : 1); // a: mot den andre, b: til siden
@@ -84,7 +86,7 @@ let glow = [1, 1], body = [1, 1], lens0 = 1; // body: hvor synlig selve lyskaste
 const tint = k => [1, .6 + .28 * Math.min(1, k), .25 + .37 * Math.min(1, k)]; // svakt lys er varmt og oransje
 // hodet: gaffel, trommel og linse. Regnes ut på nytt hvert bilde, siden det beveger seg
 function head(i, time) {
-  tag = -2; const base = P(...B.lights[i], H), { yaw, tilt } = aim(i, time);
+  tag = -2; const base = P(...B.lights[i], B.stand), { yaw, tilt } = aim(i, time);
   const u = [Math.cos(yaw), 0, Math.sin(yaw)], w = [-Math.sin(yaw), 0, Math.cos(yaw)], d = [u[0] * Math.sin(tilt), Math.cos(tilt), u[2] * Math.sin(tilt)], v = [u[0] * Math.cos(tilt), -Math.sin(tilt), u[2] * Math.cos(tilt)];
   const c = add(base, UP, 2.9), o = [PAPER, 1, 1.2], arm = RAD + .3;
   for (const s of [-1, 1]) { // gaffel
@@ -103,7 +105,7 @@ function head(i, time) {
 
 // åpningen: idet hver lyskaster (eller skiltet) går på (apning.js), sender den ut en lysbølge som avdekker bygget og så landskapet.
 // wave er hvor langt de to bølgene har kommet, i meter, T sekunder etter at siden våknet. SHOW er når scenelyset og storskjermen tennes
-const points = (B.source ?? B.lights.map(l => [...l, H + 1])).map(p => P(...p)), SRC = [points[0], points[1] ?? points[0]], wave = T => opening.ON.map(on => T < on ? -9 : 76 * (T - on) ** 1.35), SHOW = opening.ON[0] + 1.1;
+const points = (B.source ?? B.lights.map(l => [...l, B.stand + 2.9])).map(p => P(...p)), SRC = [points[0], points[1] ?? points[0]], wave = T => opening.ON.map(on => T < on ? -9 : 76 * (T - on) ** 1.35), SHOW = opening.ON[0] + 1.1;
 
 /* ---------- WebGL ---------- */
 const cv = document.getElementById('arena'), gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, stencil: true });
@@ -185,10 +187,10 @@ function start() {
   paint(); document.fonts?.load('400 40px Jost').then(() => { paint(); dirty = true; });
 
   /* ---------- kamera og utsnitt ---------- */
-  const bus = document.querySelector('.find .bus'), DIST = 185, EL = .37; let textEnd = 0, W = 1, Hh = 1, dpr = 1, sx = 0, sy = 0, ppm = 10, dirty = true;
+  const bus = document.querySelector('.find .bus'), credit = document.querySelector('.find small'), DIST = 185, EL = .37; let textEnd = 0, W = 1, Hh = 1, dpr = 1, sx = 0, sy = 0, ppm = 10, dirty = true;
   function size() {
     const r = cv.getBoundingClientRect(); W = r.width || 1; Hh = r.height || 1; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr);
-    textEnd = bus.offsetTop + bus.offsetHeight; const wide = W > 700; ppm = (wide ? Math.min(W * .0061, Hh * .0116) : Math.min(W / 104, Hh * .0085)) * B.zoom;
+    textEnd = Math.max(bus.offsetTop + bus.offsetHeight, credit.offsetTop + credit.offsetHeight); const wide = W > 700; ppm = (wide ? Math.min(W * .0061, Hh * .0116) : Math.min(W / 104, Hh * .0085)) * B.zoom;
     sx = wide ? .39 : 0; sy = wide ? -.41 : -.56; lookFrom(out);
   }
   // kameraet trekker seg ut langs en kurve: fra bygget (out = 0) til hele byen (1), høyere og med nord opp
@@ -221,7 +223,7 @@ function start() {
       e.style.opacity = w > 0 ? soft((out - .3 - Math.hypot(at[0], at[2]) / 16000) / .2).toFixed(3) : 0;
     }
   }
-  const corners = B.outline.map(([x, y]) => P(x, y, 0));
+  const corners = [...B.outline, ...B.decks.flatMap(([a, b, c, d]) => [[a, c], [a, d], [b, c], [b, d]])].map(([x, y]) => P(x, y, 0)); // ytterpunktene, for å teste at alt er i bildet
 
   function draw(az, T, time) {
     const cam = camera(az); glow = intro ? [intro.level(0), intro.level(1)] : [1, 1]; const dark = .12 * Math.min(1, Math.max(0, (T - .1) / .8)); lens0 = intro ? dark / .12 : 1; body = glow.map(g => intro ? Math.max(dark, Math.min(1, g)) : 1); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); if (B.solid) { gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1); } gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);

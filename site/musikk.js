@@ -2,7 +2,7 @@
 // Bølgen er summen av seks sinusbølger. Hver av dem får utslaget sitt fra ett frekvensområde i musikken:
 // bassen styrer de lange bølgene, diskanten de korte krusningene.
 const box = document.getElementById('music'), btn = document.getElementById('play'), cv = document.getElementById('wave'), g = cv.getContext('2d');
-const label = btn.querySelector('span'), icon = btn.querySelector('i');
+const label = btn.querySelector('span'), icon = btn.querySelector('i'), list = document.getElementById('list');
 const ICON = { play: '<svg viewBox="0 0 14 14"><path d="M3 1l10 6-10 6z"/></svg>', pause: '<svg viewBox="0 0 14 14"><path d="M2 1h3.4v12H2zM8.6 1H12v12H8.6z"/></svg>' };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -13,6 +13,8 @@ const BANDS = [[30, 90, 1.1, 1.1, 1], [90, 220, 1.9, -1.5, .9], [220, 500, 3.1, 
 const LINES = [[1.2, .7, .9, '#99b8ff99'], [.8, .82, .9, '#ff7ea899'], [.4, .92, .9, '#f4eedd73'], [0, 1, 1.3, '#f4eedd']];
 
 let audio, ctx, gain, an, data, pcm, on = false, raf = 0, last = 0, t = 0, level = 0, loud = 0, peak = 0, stopT = 0;
+// Summit-spillelisten dukker opp i spilleren først når noen har lyttet en stund
+const MORE = 2.5; let heard = 0, since = 0, moreT = 0; // MORE: sekunder med musikk før lenken kommer
 
 function setup() {
   audio = new Audio(btn.dataset.src); audio.loop = true;
@@ -28,9 +30,10 @@ function setup() {
 }
 function fade(to, s) { if (!ctx) return; const n = ctx.currentTime; gain.gain.cancelScheduledValues(n); gain.gain.setValueAtTime(gain.gain.value, n); gain.gain.linearRampToValueAtTime(to, n + s); }
 async function toggle(want = !on) {
-  if (want == on) return; if (!audio) setup(); on = want; clearTimeout(stopT); ui();
+  if (want == on) return; if (!audio) setup(); on = want; clearTimeout(stopT); clearTimeout(moreT); ui();
+  if (on) { since = performance.now(); moreT = setTimeout(() => box.classList.add('more'), Math.max(0, MORE - heard) * 1000); } else heard += (performance.now() - since) / 1000;
   if (on) { box.classList.add('open'); try { ctx?.resume(); await audio.play(); fade(.8, .4); } catch (e) { if (e.name != 'AbortError') { on = false; ui(); box.classList.remove('open'); } } wake(); }
-  else { fade(0, .35); stopT = setTimeout(() => audio.pause(), ctx ? 380 : 0); wake(); }
+  else { fade(0, .35); stopT = setTimeout(() => audio.pause(), ctx ? 380 : 0); box.classList.remove('open'); wake(); } // stoppet: spilleren blir liten igjen
 }
 function ui() { btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); icon.innerHTML = on ? ICON.pause : ICON.play; label.textContent = 'Play music'; box.classList.toggle('on', on); }
 
@@ -60,12 +63,13 @@ function draw() {
 }
 function frame(now) {
   raf = 0; const dt = last ? Math.min((now - last) / 1000, .05) : .016; last = now;
-  t += dt; listen(dt); draw(); if (on || level > .004) raf = requestAnimationFrame(frame); else last = 0;
+  t += dt; listen(dt); draw(); if (box.classList.contains('more')) [0, 2, 4].forEach((k, i) => list.style.setProperty('--' + 'abc'[i], (.2 + .8 * Math.min(1, BANDS[k].amp * (.4 + loud))).toFixed(2))); if (on || level > .004) raf = requestAnimationFrame(frame); else last = 0;
 }
 function wake() { if (still) { loud = .5; BANDS.forEach((b, i) => b.amp = on && i < 3 ? .5 : 0); draw(); } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); } } // ved redusert bevegelse: en stillestående bølge
 
 btn.onclick = () => toggle();
+list.onclick = () => toggle(false); // Spotify åpner i en ny fane, og musikken her toner ut
 new ResizeObserver(() => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d); draw(); }).observe(cv);
 ui();
 // brukes bare til testing
-window.__music = { get audio() { return audio; }, get level() { return level; }, get on() { return on; }, get state() { return ctx?.state; }, get amps() { return BANDS.map(b => +b.amp.toFixed(2)); } };
+window.__music = { get audio() { return audio; }, get level() { return level; }, get on() { return on; }, get state() { return ctx?.state; }, get amps() { return BANDS.map(b => +b.amp.toFixed(2)); }, get heard() { return heard; } };
