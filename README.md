@@ -37,7 +37,7 @@ Sangen spiller bare når noen trykker på play, og alltid fra starten. Den førs
 
 Noen sekunder etter at musikken starter, glir en liten lenke til spillelisten [NORSTEC Summit på Spotify](https://open.spotify.com/playlist/5PlJhY1IhXIMN3ZDlTImmo) inn i spilleren og lyser kort opp, med tre grønne søyler som følger musikken. Trykker man på den, toner musikken her ut. Tiden står i `MORE` i `site/musikk.js`.
 
-Lisensen krever at artist, låt og lisens vises, så linjen i spilleren må bli stående. Filen er konvertert fra mp3 til AAC, 160 kbit/s. Ellers er sangen uendret.
+Lisensen krever at artist, låt og lisens oppgis, og at man kommer seg til lisensen. Navnet og artisten står i spilleren. Holder man musen over sangnavnet, eller trykker på det på mobil, kommer et lite kort med lisensen og en lenke til Bandcamp. Kortet må bli stående. Filen er konvertert fra mp3 til AAC, 160 kbit/s. Ellers er sangen uendret.
 
 ## Kartet
 

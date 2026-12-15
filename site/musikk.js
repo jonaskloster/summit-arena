@@ -14,7 +14,7 @@ const LINES = [[1.2, .7, .9, '#99b8ff99'], [.8, .82, .9, '#ff7ea899'], [.4, .92,
 
 let audio, ctx, gain, an, data, pcm, on = false, raf = 0, last = 0, t = 0, level = 0, loud = 0, peak = 0, stopT = 0;
 // Summit-spillelisten dukker opp i spilleren først når noen har lyttet en stund
-const MORE = 2.5; let heard = 0, since = 0, moreT = 0; // MORE: sekunder med musikk før lenken kommer
+const MORE = 2.5; let heard = 0, since = 0, moreT = 0, closeT = 0; // MORE: sekunder med musikk før lenken kommer
 
 function setup() {
   audio = new Audio(btn.dataset.src); audio.loop = true;
@@ -32,8 +32,8 @@ function fade(to, s) { if (!ctx) return; const n = ctx.currentTime; gain.gain.ca
 async function toggle(want = !on) {
   if (want == on) return; if (!audio) setup(); on = want; clearTimeout(stopT); clearTimeout(moreT); ui();
   if (on) { since = performance.now(); moreT = setTimeout(() => box.classList.add('more'), Math.max(0, MORE - heard) * 1000); } else heard += (performance.now() - since) / 1000;
-  if (on) { box.classList.add('open'); try { ctx?.resume(); await audio.play(); fade(.8, .4); } catch (e) { if (e.name != 'AbortError') { on = false; ui(); box.classList.remove('open'); } } wake(); }
-  else { fade(0, .35); stopT = setTimeout(() => audio.pause(), ctx ? 380 : 0); box.classList.remove('open'); wake(); } // stoppet: spilleren blir liten igjen
+  if (on) { clearTimeout(closeT); box.classList.remove('closing'); box.classList.add('open'); try { ctx?.resume(); await audio.play(); fade(.8, .4); } catch (e) { if (e.name != 'AbortError') { on = false; ui(); box.classList.remove('open'); } } wake(); }
+  else { fade(0, .35); stopT = setTimeout(() => audio.pause(), ctx ? 380 : 0); card(false); box.classList.add('closing'); closeT = setTimeout(() => box.classList.remove('open', 'closing'), 480); wake(); } // stoppet: bølgen og navnet lukkes først, så kommer «Play music» tilbake
 }
 function ui() { btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); icon.innerHTML = on ? ICON.pause : ICON.play; label.textContent = 'Play music'; box.classList.toggle('on', on); }
 
@@ -68,6 +68,14 @@ function frame(now) {
 function wake() { if (still) { loud = .5; BANDS.forEach((b, i) => b.amp = on && i < 3 ? .5 : 0); draw(); } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); } } // ved redusert bevegelse: en stillestående bølge
 
 btn.onclick = () => toggle();
+const who = document.getElementById('who'), credit = document.getElementById('credit'); let hideT = 0;
+function card(show) { clearTimeout(hideT); credit.hidden = !show; who.setAttribute('aria-expanded', show); }
+const later = () => { clearTimeout(hideT); hideT = setTimeout(() => card(false), 260); };
+if (matchMedia('(hover: hover)').matches) for (const el of [who, credit]) { el.addEventListener('mouseenter', () => card(true)); el.addEventListener('mouseleave', later); }
+who.onclick = () => card(credit.hidden);
+box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) card(false); });
+addEventListener('keydown', e => { if (e.key == 'Escape' && !credit.hidden) { card(false); who.focus(); } });
+addEventListener('pointerdown', e => { if (!credit.hidden && !credit.contains(e.target) && !who.contains(e.target)) card(false); });
 list.onclick = () => toggle(false); // Spotify åpner i en ny fane, og musikken her toner ut
 new ResizeObserver(() => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d); draw(); }).observe(cv);
 ui();
